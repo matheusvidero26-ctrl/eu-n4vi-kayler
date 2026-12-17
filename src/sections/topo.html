@@ -1,0 +1,65 @@
+<header class="topo" data-topo>
+  <nav class="topo__nav" aria-label="Principal">
+    <ul class="topo__lado">
+      <li><button class="topo__link" type="button" data-ouvir aria-haspopup="dialog" aria-controls="ouvir">Ouvir</button></li>
+      <li class="topo__so-largo"><a class="topo__link" href="#tape">A tape</a></li>
+    </ul>
+    <a class="topo__marca" href="#inicio" aria-label="N4VI, voltar ao início">
+      <svg viewBox="0 0 1928 2500" aria-hidden="true"><use href="#monograma"/></svg>
+    </a>
+    <ul class="topo__lado topo__lado--dir">
+      <li class="topo__so-largo"><a class="topo__link" href="#contato">Contato</a></li>
+      <li><button class="topo__link topo__abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- menu de tela cheia (motion/topo.js): abre por cima da página, Esc fecha, o foco fica dentro -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu__topo">
+    <a class="topo__marca menu__marca" href="#inicio" aria-label="N4VI, voltar ao início" data-fecha-menu>
+      <svg viewBox="0 0 1928 2500" aria-hidden="true"><use href="#monograma"/></svg>
+    </a>
+    <button class="topo__link menu__fecha" type="button" data-fecha-menu>Fechar</button>
+  </div>
+  <div class="menu__miolo">
+    <ol class="menu__lista">
+      <li><a class="menu__link" href="#discografia" data-fecha-menu><span class="menu__num italico">1</span><span class="linha"><span>Antes Do Show</span></span></a></li>
+      <li><a class="menu__link" href="#singles" data-fecha-menu><span class="menu__num italico">2</span><span class="linha"><span>Singles</span></span></a></li>
+      <li><a class="menu__link" href="#live" data-fecha-menu><span class="menu__num italico">3</span><span class="linha"><span>Live session</span></span></a></li>
+      <li><a class="menu__link" href="#tape" data-fecha-menu><span class="menu__num italico">4</span><span class="linha"><span>Notas de Prazer</span></span></a></li>
+      <li><a class="menu__link" href="#contato" data-fecha-menu><span class="menu__num italico">5</span><span class="linha"><span>Contato</span></span></a></li>
+    </ol>
+    <figure class="menu__foto quadro">
+      <img src="/img/faixa-03.webp" alt="N4VI de chapéu bucket bege e jaqueta de couro" width="393" height="600" loading="lazy" decoding="async">
+    </figure>
+  </div>
+  <div class="menu__pe">
+    <ul class="menu__redes">
+      <li><a class="link-pe" href="https://www.instagram.com/imn4vi/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a class="link-pe" href="https://open.spotify.com/intl-pt/artist/2NsaIwA6MpA1ouFhEESbw8" target="_blank" rel="noopener">Spotify</a></li>
+      <li><a class="link-pe" href="https://youtu.be/Yiice0Si7Io" target="_blank" rel="noopener">YouTube</a></li>
+    </ul>
+    <p class="menu__contato">Shows e parcerias: <a class="link-pe" href="mailto:navikayler@gmail.com">navikayler@gmail.com</a></p>
+  </div>
+</div>
+
+<!-- "Ouvir" na nav e no hero abrem este cartão -->
+<div class="ouvir" id="ouvir" role="dialog" aria-modal="false" aria-labelledby="ouvir-titulo" hidden>
+  <div class="ouvir__cartao">
+    <img class="ouvir__capa" src="/img/capa-ep.webp" alt="Capa do EP Antes Do Show" width="640" height="640" loading="lazy" decoding="async">
+    <div class="ouvir__info">
+      <p class="ouvir__quando italico">EP, 2026</p>
+      <h2 class="ouvir__titulo" id="ouvir-titulo">Antes Do Show</h2>
+      <p class="ouvir__sub">4 faixas, já disponível</p>
+    </div>
+    <button class="ouvir__fecha" type="button" aria-label="Fechar" data-fecha-ouvir>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="ouvir__lista">
+      <li><a class="ouvir__plataforma" href="https://open.spotify.com/intl-pt/album/0frt9QZpgRg5tnyZvDJSvu" target="_blank" rel="noopener"><span>EP completo no Spotify</span><span class="ouvir__acao">Ouvir</span></a></li>
+      <li><a class="ouvir__plataforma" href="https://youtu.be/Yiice0Si7Io" target="_blank" rel="noopener"><span>Dimensão no YouTube</span><span class="ouvir__acao">Assistir</span></a></li>
+      <li><a class="ouvir__plataforma" href="https://open.spotify.com/intl-pt/artist/2NsaIwA6MpA1ouFhEESbw8" target="_blank" rel="noopener"><span>Tudo do N4VI no Spotify</span><span class="ouvir__acao">Seguir</span></a></li>
+    </ul>
+  </div>
+</div>

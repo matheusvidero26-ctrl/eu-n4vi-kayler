@@ -1,0 +1,18 @@
+/* ---------- 2022 · Turnê: número gigante e a palavra espaçada ---------- */
+.turne {
+  min-height: 100svh; display: grid; place-items: center; text-align: center;
+  padding: calc(140 * var(--su)) var(--margem); overflow-x: clip;
+}
+.turne__miolo { position: relative; z-index: 1; }
+.turne__quando { font-size: 28px; color: var(--ano); }
+.turne__titulo { font-size: min(16vw, 27svh); line-height: 0.9; margin-top: 10px; color: var(--ano); }
+.turne__espacado { font-size: min(3vw, 34px); letter-spacing: 1.05em; margin-right: -1.05em; line-height: 1; margin-top: 14px; color: var(--ano); }
+.turne__texto { max-width: 470px; margin: calc(44 * var(--su)) auto 0; color: var(--tinta); text-wrap: balance; }
+.turne__foto { position: absolute; z-index: 2; width: min(12.5vw, 200px); aspect-ratio: 2 / 3; right: 4.5vw; bottom: 9%; rotate: 4deg; border-color: var(--ano); }
+@media (max-width: 760px) {
+  .turne { padding: 96px 20px 88px; min-height: 0; }
+  .turne__titulo { font-size: 19vw; }
+  .turne__espacado { font-size: 18px; letter-spacing: 0.85em; margin-right: -0.85em; }
+  .turne__foto { position: relative; right: auto; bottom: auto; width: 44vw; margin: 0 auto 36px; order: -1; }
+  .turne { display: flex; flex-direction: column; }
+}

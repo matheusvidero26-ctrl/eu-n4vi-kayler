@@ -1,0 +1,96 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  background: var(--ceu);
+  color: var(--tinta);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  font-family: var(--sans);
+  font-size: var(--corpo);
+  line-height: 1.55;
+  overflow-x: clip;
+  cursor: default; /* seta em todo o texto; o I de seleção só nos campos, a mão nos links e botões */
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { user-select: none; -webkit-user-drag: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+input, textarea { cursor: text; }
+a[href], label[for] { cursor: pointer; }
+h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--hero-titulo); color: var(--tinta); }
+
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 4px; border-radius: 2px; }
+
+.pular {
+  position: fixed; left: 12px; top: 12px; z-index: 100;
+  padding: 14px 16px; background: var(--papel); color: var(--tinta);
+  font: 600 13px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+  transform: translateY(-160%); transition: transform 0.25s var(--ease);
+}
+.pular:focus-visible { transform: none; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- peças comuns ---------- */
+.secao { position: relative; padding: var(--folga) var(--margem); }
+.miolo { max-width: var(--largura); margin: 0 auto; }
+
+/* palavra grande condensada (anos, nomes, frases de cena) */
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 0.88; letter-spacing: 0.002em; }
+.titulo-2 { font: 400 var(--h2)/0.96 var(--display); text-transform: uppercase; letter-spacing: 0.004em; text-wrap: balance; }
+/* a letra à mão dos kits do N4VI; size-adjust compensa a altura pequena da Amatic */
+@font-face { font-family: 'Amatic N4VI'; font-weight: 700; font-display: swap; size-adjust: 138%; src: url('@fontsource/amatic-sc/files/amatic-sc-latin-700-normal.woff2') format('woff2'); }
+.italico { font-family: var(--serifa); font-style: normal; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.texto { font: 400 var(--corpo)/1.55 var(--sans); }
+.texto em { font-style: italic; }
+.rotulo { font: 600 13px/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* quadro com fio: a moldura das fotos da trajetória */
+.quadro { position: relative; border: 2px solid var(--destaque); background: var(--tinta); overflow: hidden; }
+.quadro img { width: 100%; height: 100%; object-fit: cover; }
+
+/* linhas de texto que entram por marco (motion/entradas.js): a máscara tem folga em cima e embaixo para acento e
+   perna de letra não serem cortados (o Ç da Anton desce 0,31 em abaixo da linha de base, e com line-height 0,9 a caixa
+   acaba 0,03 em abaixo dela). A caixa que sobe tem a mesma folga, devolvida por margem negativa: a camada da GPU do
+   transform é do tamanho da caixa e cortaria a tinta que sai dela (Safari). 100% dessa caixa já passa da máscara. */
+.linha { display: block; overflow: clip; padding: 0.3em 0 0.4em; margin: -0.3em 0 -0.4em; }
+.linha > span { display: inline-block; padding: 0.3em 0 0.4em; margin: -0.3em 0 -0.4em; will-change: transform; }
+.js [data-entra] .linha > span { transform: translateY(100%); opacity: 0; }
+.js [data-entra='suave'] { opacity: 0; }
+
+/* ---------- barra de rolagem própria (motion/scrollbar.js) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html.js { scrollbar-width: none; }
+  html.js::-webkit-scrollbar { display: none; }
+}
+.rolagem { position: fixed; top: 6px; right: 0; bottom: 6px; z-index: 80; width: 12px; pointer-events: none; }
+.rolagem.is-nada { display: none; }
+.rolagem__alca { position: absolute; top: 0; right: 0; width: 12px; pointer-events: auto; cursor: grab; touch-action: none; }
+.rolagem__alca::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 3px; width: 3px; border-radius: 3px;
+  background: var(--tinta); opacity: 0; transition: opacity 0.35s var(--ease), width 0.25s var(--ease);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--papel) 55%, transparent);
+}
+.rolagem.is-on .rolagem__alca::after { opacity: 0.5; }
+.rolagem.is-arrasto .rolagem__alca { cursor: grabbing; }
+.rolagem.is-arrasto .rolagem__alca::after { width: 6px; opacity: 0.75; }
+@media (hover: hover) { .rolagem__alca:hover::after { width: 6px; opacity: 0.75; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

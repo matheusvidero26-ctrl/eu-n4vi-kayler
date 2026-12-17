@@ -1,0 +1,35 @@
+/* ---------- Seções de cor e a borda em onda sonora (motion/ondas.js) ---------- */
+.cor-violeta { background: var(--hero); color: var(--hero-texto); --onda: var(--hero); }
+.cor-lima { background: var(--suave, var(--hero-titulo)); color: var(--ano); --onda: var(--suave, var(--hero-titulo)); }
+.cor-destaque { background: var(--destaque); color: var(--destaque-texto); --onda: var(--destaque); }
+.com-onda { position: relative; --onda: var(--papel); }
+.cor-violeta.com-onda { --onda: var(--hero); }
+.cor-lima.com-onda { --onda: var(--suave, var(--hero-titulo)); }
+.cor-destaque.com-onda { --onda: var(--destaque); }
+.rodape.com-onda { --onda: var(--rodape); }
+.onda {
+  position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(40px, 6vw, 92px);
+  color: var(--onda); pointer-events: none; z-index: 2;
+}
+.onda svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- 2018 · A virada ---------- */
+.virada { padding: calc(130 * var(--su)) var(--margem) calc(150 * var(--su)); --tam: min(15.5vw, 30svh); }
+.virada__miolo { position: relative; max-width: 1360px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 6vw; }
+.virada__titulo { display: grid; font-size: var(--tam); line-height: 0.9; }
+.virada__ano { color: var(--hero-texto); }
+.virada__palavra { grid-column: 1 / -1; color: var(--hero-titulo); margin-top: -0.02em; }
+.virada__texto { flex: none; max-width: 360px; margin-bottom: 0.4em; padding-left: 22px; border-left: 1.5px solid currentColor; }
+
+/* fotos de tela cheia entre capítulos: a foto anda mais devagar que a página */
+.foto-cheia { position: relative; height: 100svh; overflow: clip; background: var(--tinta); }
+.foto-cheia img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+
+@media (max-width: 760px) {
+  .virada { padding: 72px 20px 88px; --tam: 26vw; }
+  .virada__miolo { flex-direction: column; align-items: flex-start; gap: 36px; }
+  .virada__texto { max-width: 100%; margin-bottom: 0; }
+  .foto-cheia { height: 72svh; }
+}
+.foto-cheia:not(.foto-cheia--lente) img { object-position: 50% 0; }
+.foto-cheia picture { display: contents; }

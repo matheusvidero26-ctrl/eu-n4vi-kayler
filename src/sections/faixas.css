@@ -1,0 +1,49 @@
+/* ---------- Linhas do tempo (I. Começo e III. Brilho): ano-odômetro preso no canto (motion/linha.js) ---------- */
+.tempo { position: relative; background: var(--papel); color: var(--tinta); padding: 0 var(--margem); --tam-ano: min(36svh, 27vw); }
+.tempo__palco { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; pointer-events: none; z-index: 0; }
+.tempo__ano {
+  position: absolute; left: calc(var(--margem) - 0.03em); bottom: 4svh;
+  display: flex; font-size: var(--tam-ano); line-height: 0.9; color: var(--ano);
+}
+.tempo__digito { display: block; height: 0.9em; overflow: clip; width: 0.5em; text-align: center; }
+.tempo__digito--um { width: 0.34em; }
+.tempo__rolo { display: block; transition: transform 0.95s var(--ease); will-change: transform; }
+.tempo__rolo span { display: block; height: 0.9em; }
+.tempo__capitulo {
+  position: absolute; left: var(--margem); bottom: calc(4svh + var(--tam-ano) * 0.9 + 16px);
+  font-size: 22px; line-height: 1; color: var(--destaque-escrito, var(--destaque));
+}
+
+.tempo__lista { position: relative; z-index: 1; padding: 30svh 0 18svh; }
+/* o fio vertical que passa pelo meio das fotos */
+.tempo__lista::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% + 7vw); width: 1px;
+  background: var(--tinta); opacity: 0.35;
+}
+.tempo__item { position: relative; display: flex; align-items: flex-start; gap: 3.6vw; min-height: 74svh; margin-left: 50%; }
+.tempo__foto { flex: none; width: 14vw; max-width: 220px; aspect-ratio: 2 / 3; }
+.tempo__foto { width: min(14vw, 220px); }
+.tempo__texto { max-width: 330px; padding-top: 4px; font: 450 16px/1.6 var(--sans); }
+.tempo__texto em { font-style: italic; }
+.tempo__quando { font: 400 34px/1 var(--display); color: var(--destaque-escrito, var(--destaque)); margin-bottom: 12px; letter-spacing: 0.02em; }
+
+@media (max-width: 760px) {
+  .tempo { --tam-ano: 23vw; padding: 0 20px; }
+  /* no celular o ano fica numa faixa presa embaixo da nav, e as entradas passam por baixo dela; a faixa sobe até o
+     alto da tela, para o texto que passa não aparecer atrás da nav, que não tem fundo */
+  .tempo__palco {
+    top: 0; height: auto; margin: 0 -20px; padding: 68px 20px 12px; z-index: 2;
+    display: flex; align-items: flex-end; justify-content: space-between; background: var(--papel);
+  }
+  .tempo__ano { position: static; }
+  .tempo__capitulo { position: static; font-size: 18px; padding-bottom: 6px; }
+  .tempo__lista { padding: 28px 0 64px; }
+  .tempo__lista::before { display: none; }
+  .tempo__item { margin-left: 0; min-height: 0; flex-direction: column; align-items: center; gap: 22px; padding: 26px 0 56px; }
+  .tempo__foto { width: 56vw; max-width: none; }
+  .tempo__texto { max-width: 100%; font-size: 16px; }
+}
+.tempo__dur { font-size: 22px; line-height: 1; margin-bottom: 10px; color: var(--ano); }
+.tempo__links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.tempo__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--destaque); }
+@media (hover: hover) { html:not(.rolando) .tempo__link:hover { color: var(--destaque-escrito); } }

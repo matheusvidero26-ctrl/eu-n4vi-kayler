@@ -1,0 +1,46 @@
+/* Laranja e verde, tirados do retrato do N4VI (a pelúcia verde-limão e a lente laranja).
+   As cores têm papéis: trocar a paleta é trocar só estes valores. O globo lê as mesmas variáveis (gl/globo.js). */
+:root {
+  --hero: #1d6a22;             /* as seções verdes */
+  --hero-titulo: #d3f02c;      /* o verde-limão da pelúcia */
+  --hero-texto: #f6f8e4;
+  --destaque: #ff5a14;         /* o laranja da lente */
+  --destaque-texto: #14260a;
+  --destaque-titulo: #f6f8e4;
+  --destaque-escrito: #c23a00; /* o laranja em texto miúdo no claro */
+  --suave: #c9e82a;            /* a seção da live */
+  --papel: #f6f8e4;
+  --ano: #1d6a22;
+  --tinta: #14260a;
+  --nome: #ff5a14;
+  --rodape: #0c1d09;
+  --rodape-pe: #17360f;
+  --ceu: #ff5a14;
+  --ceu-pe: #ffa02e;
+  --ceu-titulo: #fff2c4;
+  --nuvem: #c9e82a;            /* no reflexo do globo */
+  --ceu-tinta: #14260a;
+  --letreiro: 3.18;            /* largura ÷ altura de public/img/letreiro.webp */
+
+  --display: 'Anton', 'Arial Narrow', sans-serif;
+  --serifa: 'Amatic N4VI', 'Comic Sans MS', cursive;
+  --sans: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif;
+
+  /* escala de site: 1 px de design até 1280 de largura, encolhe abaixo, nunca cresce */
+  --su: min(1px, 100vw / 1280);
+  --margem: calc(40 * var(--su));
+  --folga: calc(150 * var(--su));
+  --largura: 1200px;
+  --h2: calc(60 * var(--su));
+  --corpo: 17px;
+
+  --ease: cubic-bezier(0.2, 0.78, 0.24, 1);
+  --ease-io: cubic-bezier(0.64, 0, 0.3, 1);
+}
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  :root { --su: min(1px, 100vw / 860); }
+}
+@media (max-width: 760px) {
+  :root { --su: min(1px, 100vw / 390); --margem: 20px; --folga: 88px; --h2: 38px; --corpo: 16px; }
+}
+

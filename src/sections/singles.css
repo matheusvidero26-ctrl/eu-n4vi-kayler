@@ -1,0 +1,38 @@
+/* ---------- Três singles: frase de tela cheia com as capas soltas ---------- */
+.frase {
+  position: relative; background: var(--papel); color: var(--ano);
+  min-height: 100svh; display: grid; place-items: center; padding: calc(150 * var(--su)) var(--margem);
+  overflow-x: clip;
+}
+.frase__miolo { position: relative; z-index: 1; text-align: center; max-width: 1200px; }
+.frase__ano { font-size: min(7.4vw, 13svh); line-height: 0.9; color: var(--destaque); }
+.frase__titulo { font-size: min(12.6vw, 21svh); line-height: 0.9; margin-top: 0.06em; }
+.frase__texto { max-width: 460px; margin: calc(44 * var(--su)) auto 0; color: var(--tinta); text-wrap: balance; }
+.frase__solta { position: absolute; z-index: 2; }
+.frase__solta--a { width: min(19vw, 300px); aspect-ratio: 1; left: 5vw; top: 14%; rotate: -3deg; }
+.frase__solta--b { width: min(19vw, 300px); aspect-ratio: 1; right: 6vw; bottom: 12%; rotate: 2.5deg; }
+
+@media (max-width: 760px) {
+  .frase { padding: 96px 20px; min-height: 0; }
+  .frase__titulo { font-size: 17vw; }
+  .frase__ano { font-size: 12vw; }
+  .frase__solta--a { position: relative; left: auto; top: auto; width: 40vw; justify-self: start; margin-bottom: 28px; }
+  .frase__solta--b { position: relative; right: auto; bottom: auto; width: 36vw; justify-self: end; margin-top: 36px; order: 1; }
+  .frase { grid-template-rows: auto auto auto; }
+  .frase__miolo { order: 0; }
+}
+.frase__solta--c { width: min(15vw, 230px); aspect-ratio: 1; left: 10vw; bottom: 11%; rotate: 4deg; }
+.frase__solta { transition: border-color 0.3s var(--ease); }
+@media (hover: hover) { html:not(.rolando) .frase__solta:hover { border-color: var(--ano); } }
+.frase__lista { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 28px; margin-top: calc(36 * var(--su)); color: var(--tinta); }
+.frase__lista a { display: inline-flex; align-items: center; min-height: 44px; font: 650 18px/1.2 var(--sans); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--destaque); }
+@media (hover: hover) { html:not(.rolando) .frase__lista a:hover { color: var(--destaque-escrito); } }
+@media (max-width: 760px) {
+  .frase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; grid-template-rows: auto; }
+  .frase__miolo { grid-column: 1 / -1; margin-bottom: 28px; }
+  .frase__solta--a, .frase__solta--b, .frase__solta--c { position: relative; inset: auto; width: 100%; margin: 0; order: 1; justify-self: stretch; }
+  .frase__titulo { font-size: 25vw; }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 9/10) { .frase__titulo { font-size: 22vw; } .frase__solta--a, .frase__solta--b, .frase__solta--c { width: 25vw; } }
+@media (min-width: 761px) and (max-aspect-ratio: 9/10) { .frase__ano { margin-bottom: 4vw; } }
+@media (min-width: 761px) and (max-aspect-ratio: 9/10) { .frase__solta--c { width: 20vw; bottom: 8%; } }

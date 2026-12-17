@@ -1,0 +1,17 @@
+/* Folha única do site, ligada no <head> do index.html. Nunca importada pelo JS. */
+@import '@fontsource/anton/400.css';
+@import '@fontsource-variable/familjen-grotesk/wght.css';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/topo.css';
+@import '../sections/capa.css';
+@import '../sections/intro.css';
+@import '../sections/selo.css';
+@import '../sections/faixas.css';
+@import '../sections/aracaju.css';
+@import '../sections/singles.css';
+@import '../sections/live.css';
+@import '../sections/tape.css';
+@import '../sections/tracklist.css';
+@import '../sections/meliga.css';
+@import '../sections/rodape.css';

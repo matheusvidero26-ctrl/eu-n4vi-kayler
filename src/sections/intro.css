@@ -1,0 +1,10 @@
+/* ---------- Intro: o parágrafo centrado e "A trajetória" ---------- */
+.intro { position: relative; background: var(--papel); color: var(--tinta); padding: calc(120 * var(--su)) var(--margem) calc(30 * var(--su)); }
+.intro__miolo { max-width: 760px; margin: 0 auto; text-align: center; }
+.intro__texto { font: 450 20px/1.5 var(--sans); text-wrap: balance; }
+.intro__titulo { margin-top: calc(96 * var(--su)); color: var(--ano); }
+@media (max-width: 760px) {
+  .intro { padding: 88px 20px 12px; }
+  .intro__texto { font-size: 17px; }
+  .intro__titulo { margin-top: 56px; }
+}

@@ -1,0 +1,20 @@
+/* ---------- 2025 · Artista do ano: o recorte na frente do título ---------- */
+.artista { position: relative; background: var(--papel); color: var(--ano); }
+.artista__palco { position: relative; height: max(100svh, 640px); overflow: clip; }
+.artista__titulo {
+  position: absolute; left: var(--margem); top: calc(64px + 8svh);
+  font-size: min(14.6vw, 30svh); line-height: 0.88; color: var(--ano);
+}
+.artista__recorte {
+  position: absolute; left: 76%; bottom: 3svh; translate: -50% 0; height: 90svh; width: auto; max-width: none;
+  z-index: 1; will-change: transform;
+}
+.artista__quando { position: absolute; left: var(--margem); bottom: calc(9svh + 76px); z-index: 2; font-size: 28px; color: var(--destaque-escrito, var(--destaque)); max-width: 15em; }
+.artista__texto { position: absolute; left: var(--margem); bottom: 9svh; z-index: 2; max-width: 300px; color: var(--tinta); }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .artista__palco { height: auto; padding: 96px 20px 0; display: flex; flex-direction: column; }
+  .artista__titulo { position: relative; left: auto; top: auto; font-size: 25vw; }
+  .artista__recorte { position: relative; left: auto; translate: none; height: auto; width: 84vw; margin: 3vw auto 0; }
+  .artista__quando { position: relative; left: auto; bottom: auto; order: -1; margin-bottom: max(34px, 7vw); font-size: 26px; }
+  .artista__texto { position: relative; right: auto; bottom: auto; max-width: none; order: 3; padding: 28px 0 72px; }
+}

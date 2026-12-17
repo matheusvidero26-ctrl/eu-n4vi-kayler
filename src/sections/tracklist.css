@@ -1,0 +1,30 @@
+/* ---------- Agenda · Turnê Brilho ---------- */
+.agenda { padding: calc(130 * var(--su)) var(--margem) calc(140 * var(--su)); }
+.agenda__miolo { max-width: 1120px; margin: 0 auto; }
+.agenda__cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: calc(44 * var(--su)); }
+.agenda__titulo { color: var(--destaque-texto); }
+.agenda__ano { font-size: 0.52em; vertical-align: 0.72em; margin-left: 0.12em; }
+.agenda__intro { max-width: 340px; font: 450 16px/1.55 var(--sans); }
+.agenda__lista { border-bottom: 1.5px solid currentColor; }
+.agenda__data {
+  position: relative; display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 24px;
+  min-height: 78px; padding: 10px 10px; border-top: 1.5px solid currentColor;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), padding 0.35s var(--ease);
+}
+@media (hover: hover) {
+  html:not(.rolando) .agenda__data:hover { background: var(--destaque-texto); color: var(--destaque); padding-left: 22px; padding-right: 22px; }
+}
+.agenda__dia { display: flex; align-items: baseline; gap: 12px; }
+.agenda__dia .display { font-size: 40px; line-height: 1; letter-spacing: 0.01em; }
+.agenda__semana { font: 650 13px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; }
+.agenda__casa { font: 600 24px/1.2 var(--sans); }
+.agenda__nota { display: inline-block; margin-left: 10px; font-size: 24px; }
+@media (max-width: 760px) {
+  .agenda { padding: 72px 20px 88px; }
+  .agenda__cabeca { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .agenda__data { grid-template-columns: 52px 1fr; gap: 2px 14px; padding: 14px 0; }
+  .agenda__dia { grid-column: 1; }
+  .agenda__casa { grid-column: 2; font-size: 19px; }
+  .agenda__nota { grid-column: 2; margin: 0; font-size: 18px; }
+  .agenda__dia .display { font-size: 32px; }
+}

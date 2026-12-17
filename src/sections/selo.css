@@ -1,0 +1,55 @@
+/* ---------- 2016: o selo que cresce até cobrir a tela (motion/selo.js) ---------- */
+.selo { position: relative; background: var(--destaque); color: var(--destaque-texto); }
+.selo__trilho { position: relative; background: var(--papel); }
+.js .selo__trilho { height: calc(100svh + 170svh); }
+.selo__palco { position: relative; height: 100svh; overflow: clip; }
+.js .selo__palco { position: sticky; top: 0; }
+.selo.is-coberto .selo__trilho { background: var(--destaque); }
+/* o tamanho final vem do JS (o diâmetro que cobre os cantos da tela, medido na hora); 150vmax é só o padrão */
+.selo__forma {
+  position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; max-width: none; translate: -50% -50%;
+  overflow: visible; will-change: transform; transform: scale(0.08);
+}
+html:not(.js) .selo__forma { display: none; }
+.selo__estrela { fill: var(--destaque); }
+.selo__anel { fill: none; stroke: var(--destaque-titulo); stroke-width: 1.6; }
+.selo__ano { font: 400 30px var(--display); fill: var(--destaque-titulo); letter-spacing: 0.06px; }
+
+.selo__miolo {
+  position: absolute; inset: 0; display: grid; place-items: center; color: var(--destaque-titulo);
+  --tam: min(18.5vw, 30svh);
+}
+.selo__capitulo { position: absolute; top: calc(64px + 5svh); left: 50%; translate: -50% 0; font-size: 24px; color: var(--destaque-texto); }
+.selo__titulo { font-size: min(14.5vw, 30svh); line-height: 0.9; text-align: center; color: var(--destaque-titulo); }
+.selo__lado {
+  position: absolute; top: 50%; translate: 0 -50%; font-size: var(--tam); line-height: 0.9; color: var(--destaque-texto);
+  will-change: transform;
+}
+.js .selo__lado { opacity: 0; }
+.selo__lado--e { left: var(--margem); }
+.selo__lado--d { right: var(--margem); }
+
+.selo__disco {
+  display: flex; align-items: center; justify-content: center; gap: calc(72 * var(--su));
+  padding: calc(40 * var(--su)) var(--margem) calc(170 * var(--su));
+}
+.selo__capa { width: min(420px, 34vw); aspect-ratio: 1; border-color: var(--destaque-texto); }
+.selo__texto { max-width: 400px; }
+.selo__ficha { margin-bottom: 16px; }
+.selo__texto .texto { font-size: 18px; }
+
+/* tela em pé (celular e tablet): o "20" e o "16" vão para cantos opostos, o título fica sozinho no meio */
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .selo__miolo { --tam: 25vw; }
+  .selo__titulo { font-size: min(23vw, 20svh); }
+  .selo__lado { top: auto; translate: none; font-size: min(18vw, 14svh); }
+  .selo__lado--e { top: calc(64px + 12svh); left: var(--margem); }
+  .selo__lado--d { bottom: 9svh; right: var(--margem); }
+  .selo__capitulo { top: calc(58px + 4svh); font-size: 20px; }
+}
+
+@media (max-width: 760px) {
+  .selo__disco { flex-direction: column; gap: 32px; padding: 24px 20px 96px; }
+  .selo__capa { width: 78vw; }
+  .selo__texto .texto { font-size: 16px; }
+}

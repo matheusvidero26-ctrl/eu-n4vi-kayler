@@ -1,0 +1,45 @@
+/* ---------- Rodapé: o hero volta de noite, com a newsletter ---------- */
+.rodape { position: relative; background: linear-gradient(to bottom, var(--rodape), var(--rodape-pe, var(--rodape))); color: var(--hero-texto); overflow-x: clip; --onda: var(--rodape); }
+.rodape__cena { position: relative; height: max(78svh, 560px); }
+.rodape__titulo {
+  position: absolute; left: 50%; top: 9svh; translate: -50% 0;
+  width: min(calc(100vw - 2 * var(--margem)), var(--letreiro) * 34svh); height: auto; overflow: visible;
+}
+.rodape__globo { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.rodape__miolo {
+  position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px;
+  padding: 0 var(--margem) 44px; margin-top: -9svh;
+}
+.rodape__form { max-width: 470px; flex: 1; }
+.rodape__chamada { font: 400 44px/0.95 var(--display); text-transform: uppercase; color: var(--hero-titulo); }
+.rodape__sub { font: 450 16px/1.5 var(--sans); margin-top: 12px; max-width: 380px; }
+.rodape__botao { margin-top: 22px; }
+.rodape__links { text-align: right; font: 500 15px/1.5 var(--sans); }
+.rodape__redes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; margin-bottom: 14px; font-size: 16px; }
+.rodape__contato { opacity: 0.9; }
+.rodape__contato .link-pe { margin-left: 6px; }
+.rodape__pe {
+  position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+  padding: 18px var(--margem) 22px; border-top: 1px solid color-mix(in srgb, var(--hero-texto) 30%, transparent);
+  font: 500 13px/1.4 var(--sans);
+}
+.rodape__marca { display: inline-flex; align-items: center; gap: 12px; font: 400 18px/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+.rodape__marca svg { width: 30px; height: auto; }
+@media (hover: hover) { .rodape__marca:hover svg { transform: translateY(-2px); } }
+.rodape__marca svg { transition: transform 0.3s var(--ease); }
+.rodape__legal { text-align: center; max-width: 440px; }
+.rodape__priv { margin-top: 8px; opacity: 0.85; }
+.rodape__priv-botao { font: inherit; color: inherit; }
+/* os links miúdos do pé ganham área de toque sem mudar o desenho */
+.rodape__pe .link-pe::before, .rodape__marca::before { content: ''; position: absolute; inset: -13px -6px; }
+.rodape__marca { position: relative; }
+@media (max-width: 760px) {
+  .rodape__cena { height: 74svh; min-height: 520px; }
+  .rodape__titulo { top: 12svh; width: calc(100vw - 2 * var(--margem)); }
+  .rodape__miolo { flex-direction: column; align-items: stretch; gap: 40px; padding: 0 20px 36px; margin-top: -4svh; }
+  .rodape__chamada { font-size: 38px; }
+  .rodape__links { text-align: left; }
+  .rodape__redes { justify-content: flex-start; }
+  .rodape__pe { flex-direction: column; align-items: flex-start; padding: 18px 20px 26px; }
+  .rodape__legal { text-align: left; }
+}

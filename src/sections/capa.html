@@ -1,0 +1,47 @@
+<!-- Capa: o letreiro e o globo no céu laranja encolhem até o quadro do retrato (motion/capa.js) -->
+<section class="capa" id="inicio" data-cena data-nav="claro" aria-labelledby="capa-titulo">
+  <div class="capa__palco">
+    <div class="capa__nome" aria-hidden="true">
+      <span class="capa__metade capa__metade--e"><span class="capa__palavra">N4</span></span>
+      <span class="capa__metade capa__metade--d"><span class="capa__palavra">VI</span></span>
+    </div>
+
+    <div class="capa__cena">
+      <!-- as nuvens atravessam o céu (motion/nuvens.js): data-vel em px/s numa tela de 1440, data-prof = quanto fogem do mouse -->
+      <div class="capa__nuvens" aria-hidden="true">
+        <img class="capa__nuvem capa__nuvem--5" src="/img/nuvem-2.webp" alt="" width="1389" height="225" decoding="async" data-vel="16" data-prof="0.12">
+        <img class="capa__nuvem capa__nuvem--1" src="/img/nuvem-1.webp" alt="" width="1491" height="286" decoding="async" data-vel="24" data-prof="0.25">
+        <img class="capa__nuvem capa__nuvem--2" src="/img/nuvem-2.webp" alt="" width="1389" height="225" decoding="async" data-vel="36" data-prof="0.35">
+      </div>
+      <div class="capa__nuvens" aria-hidden="true">
+        <img class="capa__nuvem capa__nuvem--4" src="/img/nuvem-4.webp" alt="" width="1370" height="162" decoding="async" data-vel="70" data-prof="0.65">
+        <img class="capa__nuvem capa__nuvem--6" src="/img/nuvem-4.webp" alt="" width="1370" height="162" decoding="async" data-vel="112" data-prof="1">
+      </div>
+      <!-- N4VI em pelúcia -->
+      <div class="capa__titulo" aria-hidden="true"><div class="capa__titulo-linha"><span class="abre"><picture><source media="(max-aspect-ratio: 9/10)" srcset="/img/letreiro-alto.webp"><img class="capa__letreiro" src="/img/letreiro.webp" srcset="/img/letreiro-1000.webp 1000w, /img/letreiro.webp 2000w" sizes="100vw" alt="" width="2000" height="629" fetchpriority="high"></picture></span></div></div>
+      <div class="capa__mundo">
+        <canvas class="capa__globo" aria-hidden="true"></canvas>
+      </div>
+      <div class="capa__frente">
+        <h1 class="so-leitor" id="capa-titulo">N4VI. O EP Antes Do Show já está disponível</h1>
+        <div class="capa__pe">
+          <p class="capa__data italico abre" aria-hidden="true">Antes Do Show, o EP</p>
+          <button class="capa__ouvir abre" type="button" data-ouvir aria-haspopup="dialog" aria-controls="ouvir">
+            <span class="capa__ouvir-texto">Ouvir agora</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="capa__moldura" aria-hidden="true">
+      <img class="capa__retrato" src="/img/retrato.webp" alt="" width="1189" height="1323" decoding="async">
+      <canvas class="capa__ladrilhos"></canvas>
+    </div>
+
+    <ol class="capa__eras" aria-label="Os lançamentos" data-entra-manual>
+      <li data-entra><span class="linha"><span>Antes Do Show <span class="capa__anos italico">2026</span></span></span></li>
+      <li data-entra><span class="linha"><span>Notas de Prazer <span class="capa__anos italico">2027</span></span></span></li>
+      <li data-entra><span class="linha"><span>Vê se tu me liga <span class="capa__anos italico">depois</span></span></span></li>
+    </ol>
+  </div>
+</section>

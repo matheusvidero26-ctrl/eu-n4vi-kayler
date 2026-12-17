@@ -1,0 +1,135 @@
+/* ---------- Capa: hero do disco → quadro do retrato (motion/capa.js) ---------- */
+.capa { position: relative; background: var(--papel); }
+.capa__palco {
+  position: relative; height: 100svh; overflow: clip;
+  /* o quadro final: retrato de 0,78, no meio da tela */
+  --fh: min(46svh, 62vw);
+  --fw: calc(var(--fh) * 0.78);
+  --fy: calc(48svh - var(--fh) / 2);
+  --vao: clamp(14px, 1.9vw, 30px);
+  /* o nome: cada metade cabe entre o quadro e a borda (MARÉ = 2,06 em de largura na Anton) */
+  --tam-nome: min(calc((50vw - var(--fw) / 2 - var(--vao) - 2.6vw) / 0.98), 42svh);
+  /* o letreiro BRILHO (--letreiro : 1) de margem a margem, alinhado à nav; em tela baixa, o teto pela altura. O pé fica
+     acima da data e do botão, e o topo das letras do meio passa por baixo do globo */
+  --borda: 28px;
+  --lw: min(calc(100vw - 2 * var(--borda)), var(--letreiro) * 49svh);
+  --lh: calc(var(--lw) / var(--letreiro));
+  --ly: calc(100svh - var(--lh) - max(138px, 16svh));
+}
+.js .capa { height: calc(100svh + 190svh); }
+.js .capa__palco { position: sticky; top: 0; }
+
+/* o nome em duas metades de largura igual, encostadas no quadro */
+.capa__nome { position: absolute; inset: 0; pointer-events: none; }
+.capa__metade {
+  position: absolute; top: calc(var(--fy) + var(--fh) / 2);
+  font: 400 var(--tam-nome)/1 var(--display); text-transform: uppercase; letter-spacing: 0.004em;
+  color: var(--nome); white-space: nowrap;
+  transform: translateY(-50%);
+}
+.capa__metade--e { right: calc(50% + var(--fw) / 2 + var(--vao)); text-align: right; }
+.capa__metade--d { left: calc(50% + var(--fw) / 2 + var(--vao)); }
+.capa__palavra { display: block; will-change: transform; }
+
+/* a cena do hero: o céu de fim de tarde, recortado até o quadro com a rolagem */
+.capa__cena {
+  position: absolute; inset: 0; clip-path: inset(0 0 0 0);
+  background: linear-gradient(to bottom, var(--ceu) 18%, var(--ceu-pe));
+}
+.capa__titulo {
+  position: absolute; left: 0; right: 0; top: var(--ly);
+  color: var(--ceu-titulo);
+  will-change: transform;
+}
+/* a máscara da abertura com folga: as pontas que escorrem não cortam */
+.capa__titulo-linha { display: flex; justify-content: center; overflow: clip; padding: 2% 0 1%; margin: -2% 0 -1%; }
+.capa__titulo-linha > span { display: block; }
+.capa__letreiro { display: block; width: var(--lw); height: auto; max-width: none; }
+
+/* as nuvens pintadas: umas atrás do BRILHO, outras na frente; atravessam o céu (motion/nuvens.js). Aqui, só onde
+   cada uma começa; todas por left, para a volta pelo outro lado ser a mesma conta */
+.capa__nuvens { position: absolute; inset: 0; pointer-events: none; }
+.capa__nuvem { position: absolute; height: auto; max-width: none; user-select: none; will-change: transform; }
+.capa__nuvem--5 { left: 58vw; top: 8svh; width: 22vw; opacity: 0.85; }
+.capa__nuvem--1 { left: -7vw; top: 9svh; width: 54vw; }
+.capa__nuvem--2 { left: 75vw; top: calc(var(--ly) - 6svh); width: 34vw; }
+.capa__nuvem--3 { left: -3vw; top: calc(var(--ly) + var(--lh) * 0.48); width: 30vw; }
+.capa__nuvem--4 { left: 68vw; top: calc(var(--ly) + var(--lh) * 0.22); width: 36vw; }
+.capa__nuvem--6 { left: 30vw; top: calc(var(--ly) + var(--lh) * 0.86); width: 26vw; }
+/* a bola se arrasta para o lado; a rolagem da página continua no dedo */
+.capa__globo { touch-action: pan-y; }
+.capa__mundo { position: absolute; inset: 0; transform-origin: 50% 60%; will-change: transform; }
+.capa__globo { width: 100%; height: 100%; }
+.js .capa__globo { opacity: 0; }
+
+.capa__frente { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.capa__frente > * { pointer-events: auto; }
+/* o pé do hero: a data em cima do botão, no meio, embaixo do BRILHO */
+.capa__frente > .capa__pe { pointer-events: none; }
+.capa__pe {
+  position: absolute; left: 0; right: 0; bottom: max(28px, 4.4svh);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.capa__pe > * { pointer-events: auto; }
+.capa__data { margin: 0; font-size: clamp(18px, 1.7vw, 24px); line-height: 1; color: var(--ceu-tinta); }
+.capa__ouvir { display: inline-flex; align-items: center; color: var(--ceu-titulo); }
+.capa__ouvir-texto {
+  display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 48px; padding: 0 26px; border-radius: 999px;
+  background: var(--ceu-tinta); color: var(--hero-titulo);
+  font: 650 14px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.2s var(--ease);
+}
+@media (hover: hover) {
+  html:not(.rolando) .capa__ouvir:hover .capa__ouvir-texto { background: var(--hero-titulo); color: var(--ceu-tinta); }
+}
+.capa__ouvir:active .capa__ouvir-texto { transform: scale(0.96); }
+.capa__ouvir:focus-visible { outline: none; }
+.capa__ouvir:focus-visible .capa__ouvir-texto { outline: 2px solid var(--ceu-titulo); outline-offset: 4px; }
+
+/* o quadro final, com o fio no destaque; o retrato chega pelos ladrilhos */
+.capa__moldura {
+  position: absolute; left: calc(50% - var(--fw) / 2); top: var(--fy); width: var(--fw); height: var(--fh);
+  border: 2px solid var(--destaque); pointer-events: none;
+}
+.js .capa__moldura { visibility: hidden; }
+.js .capa.is-quadro .capa__moldura { visibility: visible; }
+.capa__retrato { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.js .capa__retrato { opacity: 0; }
+.js .capa.is-retrato .capa__retrato { opacity: 1; }
+.capa__ladrilhos { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.capa__eras {
+  position: absolute; left: 0; right: 0; top: calc(var(--fy) + var(--fh) + 20px);
+  text-align: center; color: var(--tinta);
+  font: 400 clamp(22px, 2.15vw, 32px)/1.04 var(--display); text-transform: uppercase; letter-spacing: 0.01em;
+}
+.capa__anos { font-size: max(12px, 0.46em); vertical-align: 0.95em; margin-left: 0.25em; letter-spacing: 0.01em; }
+
+/* celular (tela em pé): o nome empilha, uma palavra em cima e outra embaixo do quadro */
+@media (max-aspect-ratio: 9/10) {
+  .capa__palco {
+    --fh: min(calc(56vw / 0.78), 39svh);
+    --tam-nome: calc(var(--fw) / 2.35);
+    --fy: calc(50svh - var(--fh) / 2 - 0.42 * var(--tam-nome) - 3svh);
+  }
+  .capa__metade { left: 50%; right: auto; text-align: center; }
+  .capa__metade--e { top: calc(var(--fy) - var(--vao) - 0.47 * var(--tam-nome)); transform: translate(-50%, -50%); }
+  .capa__metade--d { top: calc(var(--fy) + var(--fh) + var(--vao) + 0.47 * var(--tam-nome)); transform: translate(-50%, -50%); }
+  .capa__eras { top: calc(var(--fy) + var(--fh) + 2 * var(--vao) + 0.94 * var(--tam-nome)); font-size: 22px; }
+  .capa__palco { --letreiro: 0.874; --borda: 14px; --lw: min(calc(100vw - 2 * var(--borda)), var(--letreiro) * 54svh); --ly: 26.5svh; }
+  /* no celular a data e o botão empilham, no meio, logo abaixo do BRILHO; o céu fica embaixo */
+  .capa__pe { bottom: auto; top: calc(var(--ly) + var(--lh) + 1.4svh); gap: 10px; }
+  .capa__data { font-size: 20px; }
+  .capa__nuvem--5 { left: 50vw; top: 9svh; width: 50vw; }
+  .capa__nuvem--1 { left: -30vw; top: 13svh; width: 110vw; }
+  .capa__nuvem--2 { left: 58vw; top: calc(var(--ly) - 9svh); width: 80vw; }
+  .capa__nuvem--3 { left: 34vw; top: auto; bottom: 7svh; width: 80vw; }
+  .capa__nuvem--4 { left: 10vw; top: calc(var(--ly) + var(--lh) * 0.3); width: 70vw; }
+  .capa__nuvem--6 { display: none; }
+}
+
+/* sem JS: o hero numa tela e o retrato com o nome logo abaixo */
+html:not(.js) .capa__palco { height: auto; }
+html:not(.js) .capa__cena { position: relative; height: 100svh; }
+html:not(.js) .capa__nome, html:not(.js) .capa__moldura, html:not(.js) .capa__eras { display: none; }
+@media (max-aspect-ratio: 9/10) and (max-height: 600px) { .capa__palco { --fh: 33svh; --fy: 23svh; } }
